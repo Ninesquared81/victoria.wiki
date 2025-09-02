@@ -1,5 +1,34 @@
 This is the main language documentation for Victoria.
 
+# Hello, World!
+
+The following is a basic Hello World program in Victoria:
+
+    external func printf(fmt: c_string, ..!) -> i32
+
+    func main() {
+        printf(c"Hello, World!\n")
+    }
+
+Let's step through it.
+
+1. `external func printf(fmt: c_string, ..!) -> int`. This is an external function declaration.
+In fact, we are declaring the C standard library function `printf()`. Unlike in C, we _need_ to
+give each parameter a name even in function declarations. Additionally, the `..!` at the end
+of the parameter list marks the function as C-style variadic, allowing us to pass a variable
+number of arguments to it. Finally, the `-> i32` is the return type. Since most C compilers
+treat `int` as 32 bits, we have marked the return type as an `i32`. This is, of course, not
+portable, but it's the best we can do (for now).
+
+2. `func main() {` &hellip; `}`. This is our main function, the entry point to our program.
+In Victoria, the main function has no return value (it has unit return). Since we do not need
+to take command line arguments, we have no parameters. If we did want to take command line
+arguments, we can take them as the first (and only) parameter of `main()`.
+
+3. `printf(c"Hello, World!\n")`. Here we call the external function `printf()`. The string
+we pass has a prefix of `c`. This marks it as a C string (pointer to C `char`), rather than
+a Victoria string (pointer and length).
+
 # Basic Syntax
 
 ## Comments
@@ -60,19 +89,27 @@ with a backslash.
 
 - `\'` &ndash; single quote
 
-- `\d{` _NNN&hellip;_ `}` &ndash; decimal Unicode value _NNN&hellip;_ (0&ndash;1&thinsp;114&thinsp;111)
+> [!NOTE]
+> The following escape sequences are not allowed in rVic.
 
-- `\o` _NNN_ &ndash; three digit octal Unicode/ASCII value _NNN_ (0&ndash;177<sub>8</sub>)
+- `\d{` _NNN&hellip;_ `}` &ndash; decimal Unicode value _NNN&hellip;_
+(0&ndash;1&thinsp;114&thinsp;111)
+
+- `\o` _NNN_ &ndash; three digit octal Unicode/ASCII value _NNN_
+(0&ndash;177<sub>8</sub>)
 
 - `\o{` _NNN&hellip;_ `}` &ndash; octal Unicode value _NNN&hellip;_<sub>8</sub>
 (0&ndash;4&thinsp;177&thinsp;777<sub>8</sub>)
 
-- `\x` _NN_ &ndash; two digit hexadecimal Unicode/ASCII value _NN_<sub>16</sub> (0&ndash;7F<sub>16</sub>)
+- `\x` _NN_ &ndash; two digit hexadecimal Unicode/ASCII value _NN_<sub>16</sub>
+(0&ndash;7F<sub>16</sub>)
 
 - `\x{` _NNN&hellip;_ `}` &ndash; hexadecimal Unicode value _NNN&hellip;_<sub>16</sub>
 (0&ndash;10&thinsp;FFFF<sub>16</sub>)
 
 # Variables and Bindings
+
+## Declaration
 
 Mutable variables (vars) are defined with the syntax:
 
@@ -97,6 +134,41 @@ Compile time constants (consts) are definied with the syntax:
 |---------------------------------------|-------------------------------|
 | `const` _name_ `:=` _value_           | definition with inferred type |
 | `const` _name_ `:` _type_ `=` _value_ | definition with explicit type |
+
+## Usage
+
+Mutable variables may be assigned to using the assignment operator
+
+_name_ `:=` _value_
+
+All three types of binding are scoped to the block in which they are defined. Additionally,
+vars and vals may have their address taken. Consts have no runtime address, so they cannot have
+their address taken.
+
+> [!NOTE]
+> `type_of()` is not supported in the current version of rVic.
+
+Expressions containing only consts, literals or `type_of()` are called compile time constant
+expressions. The initial value of a const must itself be a compile time constant expression.
+
+# Functions
+
+Functions declarations and definitions have the following syntax:
+
+| Declaration | Meaning |
+|-|-|
+| `func` _name_ `(` _param&hellip;_ `)` -> _type_ | declaration with specified return type |
+| `func` _name_ `(` _param&hellip;_ `)` | declaration with unit return |
+| `func` _name_ `(` _param&hellip;_ `)` -> _type_ `{` _body&hellip;_ `}` | definition with specified return type |
+| `func` _name_ `(` _param&hellip;_ `)` `{` _body&hellip;_ `}` | definition with unit return |
+
+Where _param_ has the syntax
+
+_name_ `:` _type_
+
+External functions can be declared (not defined) either by prefixing the declaration with the
+`external` keyword or placing the declaration in an `external` block. Multiple external
+declarations may be placed in the same `external` block.
 
 # Appendix
 
