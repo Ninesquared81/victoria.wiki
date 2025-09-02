@@ -38,7 +38,7 @@ with a backslash.
 
 ### Escape squences
 
-- `\0`&ndash;`9` &ndash; single-digit ASCII value 0&ndash;9
+- `\0`&ndash;`\9` &ndash; single-digit ASCII value 0&ndash;9
 
 - `\a` &ndash; bell (BEL)
 
@@ -71,6 +71,32 @@ with a backslash.
 
 - `\x{` _NNN&hellip;_ `}` &ndash; hexadecimal Unicode value _NNN&hellip;_<sub>16</sub>
 (0&ndash;10&thinsp;FFFF<sub>16</sub>)
+
+# Variables and Bindings
+
+Mutable variables (vars) are defined with the syntax:
+
+| Declaration                         | Meaning                                  |
+|-------------------------------------|------------------------------------------|
+| `var` _name_ `:=` _value_           | definition with inferred type            |
+| `var` _name_ `:` _type_ `=` _value_ | definition with explicit type            |
+| `var` _name_ `:` _type_             | declaration with default initialistation |
+
+Immutable values (vals) are defined with the syntax:
+
+| Declaration                         | Meaning                       |
+|-------------------------------------|-------------------------------|
+| `val` _name_ `:=` _value_           | definition with inferred type |
+| `val` _name_ `:` _type_ `=` _value_ | definition with explicit type |
+
+Note that an initial value is always required for vals.
+
+Compile time constants (consts) are definied with the syntax:
+
+| Declaration                           | Meaning                       |
+|---------------------------------------|-------------------------------|
+| `const` _name_ `:=` _value_           | definition with inferred type |
+| `const` _name_ `:` _type_ `=` _value_ | definition with explicit type |
 
 # Appendix
 
